@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #42205d;
+  --color-plum: #79509b;
+  --color-paper: #f4e9d9;
+  --color-paper-deep: #eadbc4;
+  --color-terracotta: #c65c42;
+  --color-haldi: #d5a64c;
+  --color-leaf: #526b48;
+  --color-ink: #1e1426;
+  --color-ink-soft: #5a4d62;
+  --color-surface: #fffaf2;
+  --font-sans: "Segoe UI", "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif;
+}
+
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-night); outline-offset: 2px; }
+:lang(hi), :lang(mai), :lang(anp) { font-family: var(--font-deva); line-height: 1.8; }
+
+@utility field { @apply w-full rounded-none border border-ink/30 bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-soft/60 focus:border-night; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft; }
+@utility btn { @apply inline-flex min-h-9 items-center justify-center gap-2 border border-ink/30 bg-surface px-3 text-sm text-ink hover:border-night disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply inline-flex min-h-9 items-center justify-center gap-2 border border-night bg-night px-4 text-sm text-paper hover:bg-plum disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-danger { @apply inline-flex min-h-9 items-center justify-center gap-2 border border-terracotta bg-surface px-3 text-sm text-terracotta hover:bg-terracotta hover:text-paper disabled:opacity-50; }
+@utility panel { @apply border border-ink/15 bg-surface; }
